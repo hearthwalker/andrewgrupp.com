@@ -108,11 +108,10 @@ if(letters.enabled){
   const body=letterMarkup.match(/<div class="prose letter-body">([\s\S]*?)<\/div>/)?.[1]||'';
   const actual=[...body.matchAll(/<p>([\s\S]*?)<\/p>/g)].map(match=>match[1].replace(/<\/?em>/g,''));
   const expected=essay.paragraphs.map(p=>esc(p.replace(/\*([^*]+)\*/g,'$1')));
-  if(JSON.stringify(actual)!==JSON.stringify(expected))errors.push('The Extra Hour: wording, punctuation or paragraph breaks changed');
+  if(JSON.stringify(actual)!==JSON.stringify(expected))errors.push(`${essay.title}: wording, punctuation or paragraph breaks changed`);
   if(!letterMarkup.includes(`<h1 id="letters-title">${esc(essay.title)}</h1>`))errors.push('Essay title missing');
   if(!letterMarkup.includes(`datetime="${esc(essay.date)}"`))errors.push('Essay dateline missing');
-  if(!body.endsWith('walk to the aft bunk.</p>'))errors.push('Essay must end at the aft bunk');
-  if(!body.includes('<em>do, </em>time to <em>reckon</em>'))errors.push('Essay emphasis missing');
+  if(!body.endsWith('ready for tomorrow.</p>'))errors.push('Essay must end at "ready for tomorrow."');
   if(lettersHtml.indexOf('<form class="signup"')<lettersHtml.indexOf('</article>'))errors.push('Letters signup must follow the complete essay');
   if((lettersHtml.match(/<form\b/g)||[]).length!==1)errors.push('Letters must retain exactly one signup form');
   for(const route of ['letters/index.html','letters/thanks/index.html','letters/confirmed/index.html'])try{await stat(path.join(root,route))}catch{errors.push(`Letters: ${route} missing`)}
